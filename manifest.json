@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Fábrica YouTube",
+  "short_name": "FábricaYT",
+  "description": "Panel para organizar cuatro canales de YouTube Shorts.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#101827",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

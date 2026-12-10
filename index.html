@@ -3,106 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111827">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="Panel móvil para organizar tus canales de YouTube Shorts.">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
 <title>Fábrica YouTube</title>
 <style>
-:root{--bg:#0b1020;--panel:#141c30;--panel2:#1b2740;--line:#293650;--txt:#eef3ff;--muted:#9eacc5;--accent:#8b9cff;--green:#5dd6a2}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101a31,#090e1b 60%);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:22px 18px 14px;position:sticky;top:0;background:#0d1424ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:2}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#7387ff,#b77bff);display:grid;place-items:center;font-size:23px}
-h1{font-size:20px;margin:0}header p{margin:3px 0 0;color:var(--muted);font-size:12px}
-main{max-width:850px;margin:auto;padding:18px}
-.section-title{font-size:13px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin:8px 0 12px}
-.channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.channel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;text-align:left;color:var(--txt);min-height:112px;cursor:pointer}
-.channel.active{border:1px solid var(--accent);background:#202b49;box-shadow:0 0 0 1px #788aff33}
-.flag{font-size:23px}.channel strong{display:block;margin:6px 0 2px}.channel small{color:var(--muted)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-h2{font-size:18px;margin:0 0 5px}.muted{color:var(--muted);font-size:13px}
-.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 10px}
-.tab,button{border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:10px 13px;border-radius:11px;font:inherit;cursor:pointer;white-space:nowrap}
-.tab.active,.primary{background:#6679e8;border-color:#6679e8;color:white}
-input,textarea,select{width:100%;background:#0d1527;color:var(--txt);border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;margin:6px 0 12px}
-textarea{min-height:100px;resize:vertical}
-label{display:block;color:var(--muted);font-size:13px;margin-top:10px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--muted);font-size:11px}
-.notice{border-left:3px solid var(--green);padding:9px 12px;background:#112b2a;border-radius:8px;color:#c9f7e5;font-size:13px}
-.hidden{display:none!important}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
-@media(max-width:420px){main{padding:13px}.grid2{grid-template-columns:1fr}.channel{min-height:102px}}
+:root{color-scheme:dark;--bg:#0b1020;--panel:#141d31;--panel2:#1b2942;--text:#eef3ff;--muted:#9eabc3;--accent:#72a7ff;--line:#2b3953}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101a30,var(--bg) 55%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 18px 14px;max-width:980px;margin:auto}h1{font-size:25px;margin:0 0 5px}h2{font-size:18px;margin:0 0 12px}p{color:var(--muted);line-height:1.45;margin:5px 0 12px}
+main{max-width:980px;margin:auto;padding:0 14px 40px}.channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 16px}
+.channel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;color:var(--text);text-align:left;min-height:88px}
+.channel.active{border-color:var(--accent);background:#1b2c49}.channel b{display:block;font-size:16px}.channel small{color:var(--muted)}
+nav{display:flex;gap:7px;overflow:auto;padding:4px 0 12px;position:sticky;top:0;background:var(--bg);z-index:2}
+nav button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:10px 12px;white-space:nowrap}
+nav button.active,.primary{background:var(--accent);color:#071326;border-color:var(--accent);font-weight:700}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0}
+label{display:block;color:#dce6fa;font-weight:600;margin:12px 0 6px}input,textarea,select{width:100%;background:#0d1628;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;font:inherit}
+textarea{min-height:92px;resize:vertical}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.muted{color:var(--muted);font-size:13px}.hidden{display:none!important}
+.item{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.item:last-child{border:0}
+button{cursor:pointer}button:focus,input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:2px}
+@media(min-width:700px){.channels{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="logo">▶</div><div><h1>Fábrica YouTube</h1><p>Tu centro de creación y gestión de canales</p></div></div></header>
+<header>
+<h1>Fábrica YouTube</h1>
+<p>Centro de organización para tus canales de Shorts.</p>
+<div class="muted" id="activeLabel">Canal activo: Estados Unidos · EN</div>
+</header>
 <main>
-  <div class="section-title">Tus cuatro canales</div>
-  <div class="channels" id="channels">
-    <button class="channel active" data-id="0"><span class="flag">🇺🇸</span><strong>Canal 1 · Estados Unidos</strong><small>Inglés · EN</small></button>
-    <button class="channel" data-id="1"><span class="flag">🇨🇭</span><strong>Canal 2 · Suiza</strong><small>Alemán · DE</small></button>
-    <button class="channel" data-id="2"><span class="flag">🇰🇷</span><strong>Canal 3 · Corea del Sur</strong><small>Coreano · KO</small></button>
-    <button class="channel" data-id="3"><span class="flag">🇯🇵</span><strong>Canal 4 · Japón</strong><small>Japonés · JA</small></button>
-  </div>
-
-  <section class="card">
-    <div class="row"><div><h2 id="channelTitle">Canal 1 · Estados Unidos</h2><div class="muted" id="channelLang">Idioma: Inglés</div></div><span class="pill">Espacio independiente</span></div>
-    <div class="tabs" id="tabs">
-      <button class="tab active" data-tab="home">Resumen</button><button class="tab" data-tab="identity">Identidad</button><button class="tab" data-tab="references">Referencias</button><button class="tab" data-tab="ideas">Ideas y guiones</button><button class="tab" data-tab="videos">Vídeos</button><button class="tab" data-tab="settings">Ajustes</button>
-    </div>
-    <div id="home" class="pane">
-      <div class="notice">Los datos de este canal se guardan separados de los otros tres en este navegador.</div>
-      <div class="grid2" style="margin-top:14px"><div class="card"><div class="muted">Referencias guardadas</div><h2 id="refCount">0</h2></div><div class="card"><div class="muted">Ideas guardadas</div><h2 id="ideaCount">0</h2></div></div>
-      <h2>Modo de trabajo</h2><p class="muted">Puedes dar instrucciones manuales o preparar una rutina automática. La automatización con IA se conectará en una etapa posterior.</p>
-      <div class="grid2"><button class="primary" data-goto="free">Modo libre</button><button data-goto="auto">Modo automático</button></div>
-    </div>
-    <div id="identity" class="pane hidden">
-      <h2>Identidad permanente del canal</h2><p class="muted">Define una guía para mantener consistentes la voz, los personajes y el estilo.</p>
-      <label>Nombre del canal</label><input id="identityName" placeholder="Ej. Stickman Stories">
-      <label>Estilo visual</label><textarea id="visual" placeholder="Ej. Stickman dibujado a lápiz, líneas irregulares, fondo de papel..."></textarea>
-      <label>Voz y narrador</label><textarea id="voice" placeholder="Describe la voz, tono, velocidad y personalidad del narrador..."></textarea>
-      <label>Personajes recurrentes</label><textarea id="characters" placeholder="Describe sus nombres, aspecto y personalidad..."></textarea>
-      <label>Reglas de edición y sonido</label><textarea id="editing" placeholder="Subtítulos, música, efectos, ritmo..."></textarea>
-      <button class="primary" id="saveIdentity">Guardar identidad</button>
-    </div>
-    <div id="references" class="pane hidden">
-      <h2>Laboratorio de referencias</h2><p class="muted">Guarda enlaces de canales o vídeos que quieras estudiar. Aún no se analizan automáticamente.</p>
-      <label>Enlace de YouTube</label><input id="refUrl" placeholder="https://www.youtube.com/shorts/...">
-      <label>¿Qué quieres estudiar?</label><textarea id="refNotes" placeholder="Gancho, ritmo, narración, estructura, estilo visual..."></textarea>
-      <button class="primary" id="addRef">Guardar referencia</button><div id="refsList"></div>
-    </div>
-    <div id="ideas" class="pane hidden">
-      <h2>Ideas y guiones</h2><p class="muted">Anota ideas y borradores de este canal.</p>
-      <label>Idea o tema</label><input id="ideaTitle" placeholder="Escribe una idea para un Short">
-      <label>Guion / notas</label><textarea id="ideaScript" placeholder="Gancho, desarrollo y cierre..."></textarea>
-      <button class="primary" id="addIdea">Guardar idea</button><div id="ideasList"></div>
-    </div>
-    <div id="videos" class="pane hidden"><h2>Vídeos del canal</h2><p class="muted">Registro de producción. La generación y publicación se añadirán después.</p><div class="notice">Todavía no hay vídeos registrados.</div></div>
-    <div id="settings" class="pane hidden"><h2>Ajustes del canal</h2><p class="muted">Cada canal tiene sus propios datos. Cambiar de pestaña de canal no mezcla sus referencias ni sus guiones.</p><button id="exportData">Exportar datos de este canal (JSON)</button></div>
-    <div id="free" class="pane hidden"><h2>Modo libre</h2><p class="muted">Escribe qué necesitas para este canal. Esta versión guarda tu solicitud; todavía no está conectada a un modelo de IA.</p><textarea id="freePrompt" placeholder="Ej. Analiza esta referencia y propón tres ideas originales con un gancho fuerte..."></textarea><button class="primary" id="savePrompt">Guardar instrucción</button><div id="promptStatus" class="muted"></div></div>
-    <div id="auto" class="pane hidden"><h2>Modo automático</h2><p class="muted">Prepara las reglas que seguirá este canal cuando conectemos los servicios de IA.</p><label><input type="checkbox" id="autoEnabled" style="width:auto"> Activar planificación automática (configuración local)</label><label>Vídeos objetivo por día</label><select id="daily"><option>1</option><option selected>2</option><option>3</option><option>4</option></select><label>Instrucciones permanentes</label><textarea id="autoRules" placeholder="Temas permitidos, duración, estructura, límites de estilo..."></textarea><button class="primary" id="saveAuto">Guardar configuración</button></div>
-  </section>
-  <footer>Fábrica YouTube · Versión inicial 0.1 · Prototipo local de gestión</footer>
+<section class="channels" id="channels">
+<button class="channel active" data-channel="us"><b>🇺🇸 Estados Unidos</b><small>Inglés · EN</small></button>
+<button class="channel" data-channel="ch"><b>🇨🇭 Suiza</b><small>Alemán · DE</small></button>
+<button class="channel" data-channel="kr"><b>🇰🇷 Corea del Sur</b><small>Coreano · KO</small></button>
+<button class="channel" data-channel="jp"><b>🇯🇵 Japón</b><small>Japonés · JA</small></button>
+</section>
+<nav id="tabs">
+<button class="active" data-tab="resumen">Resumen</button><button data-tab="identidad">Identidad</button><button data-tab="referencias">Referencias</button><button data-tab="ideas">Ideas y guiones</button><button data-tab="videos">Vídeos</button><button data-tab="ajustes">Ajustes</button>
+</nav>
+<div id="view"></div>
 </main>
 <script>
-const names=[["Canal 1 · Estados Unidos","Inglés"],["Canal 2 · Suiza","Alemán"],["Canal 3 · Corea del Sur","Coreano"],["Canal 4 · Japón","Japonés"]];
-let current=0, data=JSON.parse(localStorage.getItem("fy-data")||"{}");
-function bucket(){if(!data[current])data[current]={identity:{},refs:[],ideas:[],prompt:"",auto:{}};return data[current]}
-function persist(){localStorage.setItem("fy-data",JSON.stringify(data));renderCounts()}
-function renderCounts(){document.getElementById("refCount").textContent=bucket().refs.length;document.getElementById("ideaCount").textContent=bucket().ideas.length}
-function loadIdentity(){let x=bucket().identity;["identityName","visual","voice","characters","editing"].forEach((id,i)=>document.getElementById(id).value=x[["name","visual","voice","characters","editing"][i]]||"")}
-function renderLists(){document.getElementById("refsList").innerHTML=bucket().refs.map((r,i)=>`<div class="card"><b>Referencia ${i+1}</b><p class="muted">${escapeHtml(r.url)}</p><p class="muted">${escapeHtml(r.notes)}</p></div>`).join("");document.getElementById("ideasList").innerHTML=bucket().ideas.map((r,i)=>`<div class="card"><b>${escapeHtml(r.title)}</b><p class="muted">${escapeHtml(r.script)}</p></div>`).join("")}
-function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function showTab(tab){document.querySelectorAll(".pane").forEach(p=>p.classList.add("hidden"));document.getElementById(tab).classList.remove("hidden");document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));}
-document.querySelectorAll(".channel").forEach(b=>b.onclick=()=>{current=+b.dataset.id;document.querySelectorAll(".channel").forEach(x=>x.classList.toggle("active",x===b));document.getElementById("channelTitle").textContent=names[current][0];document.getElementById("channelLang").textContent="Idioma: "+names[current][1];loadIdentity();renderLists();renderCounts();showTab("home")});
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
-document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>showTab(b.dataset.goto));
-document.getElementById("saveIdentity").onclick=()=>{bucket().identity={name:identityName.value,visual:visual.value,voice:voice.value,characters:characters.value,editing:editing.value};persist();alert("Identidad guardada para este canal.")};
-document.getElementById("addRef").onclick=()=>{if(!refUrl.value.trim())return alert("Añade un enlace.");bucket().refs.push({url:refUrl.value,notes:refNotes.value});refUrl.value=refNotes.value="";persist();renderLists();alert("Referencia guardada.")};
-document.getElementById("addIdea").onclick=()=>{if(!ideaTitle.value.trim())return alert("Escribe una idea.");bucket().ideas.push({title:ideaTitle.value,script:ideaScript.value});ideaTitle.value=ideaScript.value="";persist();renderLists();alert("Idea guardada.")};
-document.getElementById("savePrompt").onclick=()=>{bucket().prompt=freePrompt.value;persist();promptStatus.textContent="Instrucción guardada en este canal."};
-document.getElementById("saveAuto").onclick=()=>{bucket().auto={enabled:autoEnabled.checked,daily:daily.value,rules:autoRules.value};persist();alert("Configuración automática guardada.")};
-document.getElementById("exportData").onclick=()=>{let blob=new Blob([JSON.stringify(bucket(),null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="fabrica-youtube-canal-"+(current+1)+".json";a.click();URL.revokeObjectURL(a.href)};
-loadIdentity();renderLists();renderCounts();
+const channelNames={us:"Estados Unidos · EN",ch:"Suiza · DE",kr:"Corea del Sur · KO",jp:"Japón · JA"};
+const defaults=()=>({identity:{name:"",style:"",voice:"",characters:"",editing:""},references:[],ideas:[],videos:[],settings:{mode:"libre",daily:2,rules:""}});
+let current="us",tab="resumen",data={};
+function load(){try{data=JSON.parse(localStorage.getItem("fy_data")||"{}")}catch(e){data={}}for(const k of Object.keys(channelNames))data[k] ||= defaults()}
+function save(){localStorage.setItem("fy_data",JSON.stringify(data))}
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function field(label,key,value,area=false,placeholder=""){return `<label>${label}</label>${area?`<textarea data-field="${key}" placeholder="${placeholder}">${esc(value)}</textarea>`:`<input data-field="${key}" value="${esc(value)}" placeholder="${placeholder}">`}`}
+function render(){
+ document.querySelectorAll(".channel").forEach(b=>b.classList.toggle("active",b.dataset.channel===current));
+ document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+ document.getElementById("activeLabel").textContent="Canal activo: "+channelNames[current];
+ const d=data[current],v=document.getElementById("view");let out="";
+ if(tab==="resumen")out=`<section class="panel"><h2>${channelNames[current]}</h2><p>Tu espacio independiente para referencias, identidad, ideas y vídeos.</p><div class="muted">Referencias: ${d.references.length} · Ideas: ${d.ideas.length} · Vídeos: ${d.videos.length}</div></section><section class="panel"><h2>Estado del proyecto</h2><p>Este prototipo guarda tus datos en este navegador. Todavía no genera vídeos ni publica automáticamente.</p></section>`;
+ if(tab==="identidad")out=`<section class="panel"><h2>Identidad del canal</h2>${field("Nombre del canal","name",d.identity.name,false,"Nombre")}${field("Estilo visual","style",d.identity.style,true,"Describe colores, dibujo, fondos y estética")}${field("Voz y narrador","voice",d.identity.voice,true,"Describe tono, idioma y ritmo")}${field("Personajes recurrentes","characters",d.identity.characters,true,"Describe personajes originales")}${field("Edición y subtítulos","editing",d.identity.editing,true,"Describe ritmo, cortes, subtítulos y sonido")}<div class="actions"><button class="btn primary" id="saveIdentity">Guardar identidad</button></div></section>`;
+ if(tab==="referencias")out=`<section class="panel"><h2>Referencias</h2><label>Enlace de referencia</label><input id="refUrl" placeholder="https://..."><label>Notas</label><textarea id="refNote" placeholder="Qué quieres analizar: gancho, ritmo, estructura..."></textarea><div class="actions"><button class="btn primary" id="addRef">Guardar referencia</button></div>${d.references.map((x,i)=>`<div class="item"><b>${esc(x.url)}</b><p>${esc(x.note)}</p><button class="btn" data-delref="${i}">Eliminar</button></div>`).join("")}<p class="muted">Solo podemos analizar el material público o la información que compartas. Las métricas privadas requieren que tú las proporciones.</p></section>`;
+ if(tab==="ideas")out=`<section class="panel"><h2>Ideas y guiones</h2><label>Idea o instrucción</label><textarea id="ideaText" placeholder="Escribe una idea, un gancho o un borrador de guion..."></textarea><div class="actions"><button class="btn primary" id="addIdea">Guardar idea</button></div>${d.ideas.map((x,i)=>`<div class="item">${esc(x)}<div><button class="btn" data-delidea="${i}">Eliminar</button></div></div>`).join("")}<p class="muted">El modo libre guarda tus instrucciones; la generación con IA aún no está conectada.</p></section>`;
+ if(tab==="videos")out=`<section class="panel"><h2>Vídeos</h2><label>Nombre o enlace del vídeo</label><input id="videoText" placeholder="Título, enlace o estado del vídeo"><div class="actions"><button class="btn primary" id="addVideo">Guardar vídeo</button></div>${d.videos.map((x,i)=>`<div class="item">${esc(x)}<div><button class="btn" data-delvideo="${i}">Eliminar</button></div></div>`).join("")}<p class="muted">La edición, renderizado y publicación aún no están conectados.</p></section>`;
+ if(tab==="ajustes")out=`<section class="panel"><h2>Ajustes del canal</h2><label>Modo de trabajo</label><select id="mode"><option value="libre" ${d.settings.mode==="libre"?"selected":""}>Modo libre</option><option value="automatico" ${d.settings.mode==="automatico"?"selected":""}>Modo automático (planificación)</option></select><label>Shorts previstos por día</label><input id="daily" type="number" min="0" max="20" value="${Number(d.settings.daily)||0}"><label>Reglas del canal</label><textarea id="rules">${esc(d.settings.rules)}</textarea><div class="actions"><button class="btn primary" id="saveSettings">Guardar ajustes</button><button class="btn" id="export">Exportar datos del canal</button></div><p class="muted">El modo automático todavía no ejecuta tareas. La exportación crea una copia JSON de este canal.</p></section>`;
+ v.innerHTML=out;
+ const $=id=>document.getElementById(id);
+ $("saveIdentity")?.addEventListener("click",()=>{document.querySelectorAll("[data-field]").forEach(e=>d.identity[e.dataset.field]=e.value);save();alert("Identidad guardada.")});
+ $("addRef")?.addEventListener("click",()=>{if(!$("refUrl").value.trim())return alert("Añade un enlace.");d.references.push({url:$("refUrl").value.trim(),note:$("refNote").value.trim()});save();render()});
+ $("addIdea")?.addEventListener("click",()=>{if(!$("ideaText").value.trim())return;d.ideas.unshift($("ideaText").value.trim());save();render()});
+ $("addVideo")?.addEventListener("click",()=>{if(!$("videoText").value.trim())return;d.videos.unshift($("videoText").value.trim());save();render()});
+ $("saveSettings")?.addEventListener("click",()=>{d.settings={mode:$("mode").value,daily:Number($("daily").value)||0,rules:$("rules").value};save();alert("Ajustes guardados.")});
+ $("export")?.addEventListener("click",()=>{const blob=new Blob([JSON.stringify({[current]:d},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`fabrica-youtube-${current}.json`;a.click();URL.revokeObjectURL(a.href)});
+ document.querySelectorAll("[data-delref]").forEach(b=>b.onclick=()=>{d.references.splice(+b.dataset.delref,1);save();render()});
+ document.querySelectorAll("[data-delidea]").forEach(b=>b.onclick=()=>{d.ideas.splice(+b.dataset.delidea,1);save();render()});
+ document.querySelectorAll("[data-delvideo]").forEach(b=>b.onclick=()=>{d.videos.splice(+b.dataset.delvideo,1);save();render()});
+}
+document.querySelectorAll(".channel").forEach(b=>b.addEventListener("click",()=>{current=b.dataset.channel;render()}));
+document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",()=>{tab=b.dataset.tab;render()}));
+load();render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}))}
 </script>
 </body></html>
